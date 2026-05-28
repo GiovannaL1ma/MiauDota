@@ -1,119 +1,141 @@
-/* ============================================================
-   NAVBAR COMPONENT — navbar.component.css
-   HTML: mat-toolbar.navbar > .logo | .nav-links > a
-   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 
-/* ─── mat-toolbar.navbar ─── */
 .navbar {
   position: sticky !important;
   top: 0 !important;
   z-index: 1000 !important;
-  height: var(--navbar-height) !important;
-  background: var(--color-surface) !important;
-  color: var(--color-text) !important;
-  border-bottom: 1px solid var(--color-border) !important;
-  box-shadow: var(--shadow-sm) !important;
-  padding: 0 2rem !important;
+  height: 68px !important;
+  background: #f0faf6 !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.10) !important;
+  padding: 0 32px !important;
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
-  gap: 1.5rem !important;
-  font-family: var(--font-body) !important;
-  transition: box-shadow var(--transition-base) !important;
+  gap: 24px !important;
+  font-family: 'Baloo 2', sans-serif !important;
+  /* Linha degradê verde → amarelo na base */
+  border-image: linear-gradient(90deg, #4ecba0, #f6c642, #4ecba0) 1;
 }
 
 /* ─── Logo ─── */
 .navbar .logo {
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 800;
-  color: var(--color-text);
-  letter-spacing: -0.02em;
-  cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 10px;
   text-decoration: none;
-  transition: opacity var(--transition-fast);
-  white-space: nowrap;
+  cursor: pointer;
   flex-shrink: 0;
   user-select: none;
 }
 
-.navbar .logo:hover {
-  opacity: 0.85;
+.navbar .logo-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: #1b9e6e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  box-shadow: 0 2px 10px rgba(27, 158, 110, 0.3);
 }
 
-/* Destaca a palavra "forma" em laranja */
-.navbar .logo::after {
-  content: '';
+.navbar .logo-text {
+  font-family: 'baloo 2', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #0d3d28;
+  letter-spacing: -0.02em;
 }
 
-/* ─── Nav links container ─── */
+.navbar .logo-text span {
+  color: #e6a800;
+}
+
+/* ─── Nav links ─── */
 .navbar .nav-links {
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 4px;
   margin-left: auto;
 }
 
-/* ─── Links individuais ─── */
 .navbar .nav-links a {
   display: inline-flex;
   align-items: center;
-  padding: 0.4rem 0.875rem;
-  font-size: 0.875rem;
-  font-weight: 700;
-  font-family: var(--font-display);
-  color: var(--color-text-muted);
-  border-radius: var(--radius-full);
+  gap: 6px;
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: 'poppins', sans-serif;
+  color: #4a7a64;
+  border-radius: 99px;
   text-decoration: none;
-  transition: all var(--transition-fast);
-  white-space: nowrap;
+  transition: all 0.15s;
   position: relative;
+  white-space: nowrap;
 }
 
 .navbar .nav-links a:hover {
-  color: var(--color-text);
-  background: var(--color-bg-soft);
+  color: #0d3d28;
+  background: #e0f5ec;
 }
 
-/* Link ativo (routerLinkActive="active" no Angular) */
-.navbar .nav-links a.active,
-.navbar .nav-links a[aria-current="page"] {
-  color: var(--color-text);
-  background: var(--color-primary-light);
+.navbar .nav-links a.active {
+  color: #1b9e6e;
+  background: #e0f5ec;
 }
 
-.navbar .nav-links a.active::after,
-.navbar .nav-links a[aria-current="page"]::after {
+.navbar .nav-links a.active::after {
   content: '';
   position: absolute;
-  bottom: -1px;
+  bottom: 4px;
   left: 50%;
   transform: translateX(-50%);
   width: 18px;
   height: 3px;
-  background: var(--color-primary);
-  border-radius: var(--radius-full);
+  background: #1b9e6e;
+  border-radius: 99px;
+}
+
+/* ─── Botão CTA "Quero adotar" ─── */
+.navbar .nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 22px;
+  background: #f6c642;
+  color: #7a5000;
+  border: none;
+  border-radius: 99px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: 'poppins', sans-serif;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 2px 10px rgba(246, 198, 66, 0.35);
+  transition: background 0.15s, transform 0.15s;
+  flex-shrink: 0;
+}
+
+.navbar .nav-cta:hover {
+  background: #e6b230;
+  transform: translateY(-1px);
 }
 
 /* ─── Responsividade ─── */
 @media (max-width: 600px) {
   .navbar {
-    padding: 0 1rem !important;
-  }
-
-  .navbar .nav-links {
-    gap: 0;
+    padding: 0 16px !important;
   }
 
   .navbar .nav-links a {
-    padding: 0.4rem 0.6rem;
-    font-size: 0.8rem;
+    padding: 8px 12px;
+    font-size: 13px;
   }
 
-  .navbar .logo {
-    font-size: 1.05rem;
+  .navbar .nav-cta {
+    display: none; /* esconde CTA no mobile, pode virar ícone */
   }
 }

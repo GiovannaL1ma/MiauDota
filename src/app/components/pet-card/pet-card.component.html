@@ -1,32 +1,66 @@
 <mat-card class="pet-card">
 
+  <div class="pet-card-img">
+    <span class="pet-badge" [class.cat]="pet.tipo === 'Gato'">{{ pet.tipo }}</span>
+    <span class="pet-emoji">{{ pet.tipo === 'Gato' ? '🐈' : '🐕' }}</span>
+  </div>
 
   <mat-card-content>
-
     <h2>{{ pet.nome }}</h2>
-
-    <p>
-      {{ pet.raca }}
-    </p>
-
-    <span class="tipo">
-      {{ pet.tipo }}
-    </span>
-
+    <p class="pet-raca">{{ pet.raca }}</p>
+    <div class="pet-meta">
+      <span class="pet-tag">{{ pet.idade }}</span>
+      <span class="pet-tag tipo">{{ pet.tipo }}</span>
+    </div>
   </mat-card-content>
 
   <mat-card-actions>
-
-  <button
-  mat-raised-button
-  color="primary"
-
-  [routerLink]="['/pet', pet.id]">
-
-  Ver detalhes
-
-</button>
-
+    <button mat-stroked-button class="btn-details" [routerLink]="['/pet', pet.id]">
+      Ver detalhes
+    </button>
+    <button mat-raised-button class="btn-adopt" (click)="abrirModal()">
+      🤝 Adotar
+    </button>
   </mat-card-actions>
 
 </mat-card>
+
+<!-- Modal de adoção -->
+<div class="modal-overlay" [class.open]="modalAberto" (click)="fecharModalFora($event)">
+  <div class="modal" #modalBox>
+    <div class="modal-header">
+      <div class="modal-header-icon">🐾</div>
+      <div class="modal-header-text">
+        <h3>Interesse em adotar!</h3>
+        <p>Entre em contato com o tutor</p>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-pet-info">
+        <span class="modal-pet-emoji">{{ pet.tipo === 'Gato' ? '🐈' : '🐕' }}</span>
+        <div>
+          <div class="modal-pet-name">{{ pet.nome }}</div>
+          <div class="modal-pet-sub">{{ pet.raca }}</div>
+        </div>
+      </div>
+
+      <p class="modal-msg">
+        Que ótima escolha! 🎉 Para iniciar o processo de adoção, entre em contato
+        diretamente com o tutor responsável pelo WhatsApp:
+      </p>
+
+      <div class="wpp-box">
+        <span class="wpp-icon">💬</span>
+        <div class="wpp-info">
+          <label>WhatsApp do tutor</label>
+          <div class="wpp-number">{{ pet.whatsapp || '(11) 98765-4321' }}</div>
+        </div>
+      </div>
+
+      <a class="btn-wpp" [href]="getWhatsappLink()" target="_blank">
+        💬 Abrir WhatsApp
+      </a>
+      <button class="btn-close-modal" (click)="fecharModal()">Fechar</button>
+    </div>
+  </div>
+</div>

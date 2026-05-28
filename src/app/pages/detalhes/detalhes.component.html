@@ -1,48 +1,92 @@
 <div class="detalhes-container">
 
+  <div class="shape1"></div>
+  <div class="shape2"></div>
 
-  <div class="info">
+  <div class="info" *ngIf="pet">
 
-    <input
-      type="text"
-      [(ngModel)]="pet.nome">
+    <div class="card-header">
+      <div class="header-icon">🐾</div>
+      <div class="header-text">
+        <h2>Detalhes do Pet</h2>
+        <p>Edite as informações e salve as alterações</p>
+      </div>
+    </div>
 
-    <input
-      type="text"
-      [(ngModel)]="pet.idade">
+    <div class="pet-hero">
+      <span class="pet-hero-emoji">{{ pet.tipo === 'Gato' ? '🐈' : '🐕' }}</span>
+      <div class="pet-status">
+        <span class="status-dot"></span> Disponível para adoção
+      </div>
+    </div>
 
-    <input
-      type="text"
-      [(ngModel)]="pet.raca">
+    <div class="card-body">
 
-    <input
-      type="text"
-      [(ngModel)]="pet.tipo">
+      <span class="section-label">Informações básicas</span>
 
-    <textarea
-      [(ngModel)]="pet.descricao">
-    </textarea>
+      <div class="field-row">
+        <div class="field">
+          <label for="nome">Nome</label>
+          <input id="nome" type="text" [(ngModel)]="pet.nome" placeholder="Nome do pet">
+        </div>
+        <div class="field">
+          <label for="idade">Idade</label>
+          <input id="idade" type="text" [(ngModel)]="pet.idade" placeholder="Ex: 3 anos">
+        </div>
+      </div>
 
-    <button
-      mat-raised-button
-      color="primary"
+      <div class="field-row">
+        <div class="field">
+          <label for="raca">Raça</label>
+          <input id="raca" type="text" [(ngModel)]="pet.raca" placeholder="Ex: Vira-lata">
+        </div>
+        <div class="field">
+          <label for="tipo">Tipo</label>
+          <select id="tipo" [(ngModel)]="pet.tipo">
+            <option value="Cachorro">Cachorro</option>
+            <option value="Gato">Gato</option>
+            <option value="Outro">Outro</option>
+          </select>
+        </div>
+      </div>
 
-      (click)="atualizar()">
+      <div class="divider"></div>
+      <span class="section-label">Descrição</span>
 
-      Atualizar
+      <div class="field">
+        <textarea [(ngModel)]="pet.descricao" placeholder="Descreva o pet..."></textarea>
+      </div>
 
-    </button>
+      <div class="btn-group">
+        <button mat-raised-button class="btn-update" (click)="atualizar()">
+          ✏️ Atualizar Pet
+        </button>
+        <button class="btn-delete" title="Excluir pet" (click)="modalExcluirAberto = true">
+          🗑️
+        </button>
+      </div>
 
-    <button
-      mat-raised-button
-      color="warn"
+      <button class="btn-back" routerLink="/pets">← Voltar para lista</button>
 
-      (click)="excluir()">
+    </div>
+  </div>
 
-      Excluir
+  <!-- Toast de sucesso -->
+  <div class="toast" [class.show]="toastVisivel">{{ toastMsg }}</div>
 
-    </button>
-
+  <!-- Modal confirmar exclusão -->
+  <div class="modal-overlay" [class.open]="modalExcluirAberto"
+      (click)="fecharModalFora($event)">
+    <div class="modal">
+      <span class="modal-icon">⚠️</span>
+      <h3>Excluir pet?</h3>
+      <p>Tem certeza que deseja excluir <strong>{{ pet?.nome }}</strong>?
+        Esta ação não pode ser desfeita.</p>
+      <div class="modal-actions">
+        <button class="btn-confirm-del" (click)="excluir()">Sim, excluir</button>
+        <button class="btn-cancel-del" (click)="modalExcluirAberto = false">Cancelar</button>
+      </div>
+    </div>
   </div>
 
 </div>

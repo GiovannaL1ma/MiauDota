@@ -1,111 +1,152 @@
-/* ============================================================
-   HOME COMPONENT — home.component.css
-   HTML: section.hero > .hero-text > h1 | p | button[mat-raised-button]
-   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 
-/* ─── section.hero ─── */
+/* Color values from original SCSS variables */
+/* $green-dark: #0d3d28; */
+/* $green-main: #1b9e6e; */
+/* $green-light: #4ecba0; */
+/* $green-bg: #f0faf6; */
+/* $green-border: #d6f0e6; */
+/* $green-muted: #6aaa8b; */
+/* $yellow: #f6c642; */
+/* $yellow-dark: #e6b230; */
+
 .hero {
+  min-height: 520px;
+  background: #f0faf6;
+  border-radius: 20px;
+  overflow: hidden;
   position: relative;
-  background: var(--color-primary);
-  min-height: calc(100vh - var(--navbar-height));
+  display: flex;
+  align-items: stretch;
+  font-family: 'Baloo 2';
+}
+
+/* Shapes decorativos de fundo */
+.hero-bg-shapes { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.shape1 { position: absolute; width: 340px; height: 340px; border-radius: 50%; background: #4ecba0; opacity: 0.13; top: -80px; right: -60px; }
+.shape2 { position: absolute; width: 200px; height: 200px; border-radius: 50%; background: #f6c642; opacity: 0.18; bottom: 30px; right: 80px; }
+.shape3 { position: absolute; width: 120px; height: 120px; border-radius: 50%; background: #4ecba0; opacity: 0.10; bottom: -30px; left: 200px; }
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 150px 200px;
+  gap: 40px;
+}
+
+.hero-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  animation: fadeUp 0.7s ease both;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  color: #0a8a60;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 16px;
+  border-radius: 99px;
+  border: 1.5px solid #d6f0e6;
+  width: fit-content;
+}
+.badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4ecba0;
+  animation: pulse 1.8s infinite;
+}
+
+.hero-title {
+  font-family: 'baloo 2', sans-serif;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #0d3d28;
+}
+.hero-title span { color: #e6a800; }
+
+.hero-subtitle {
+  font-size: 17px;
+  color: #4a7a64;
+  line-height: 1.6;
+  max-width: 400px;
+}
+
+.hero-actions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+
+.btn-primary {
+  background: #1b9e6e !important;
+  color: #fff !important;
+  border-radius: 14px !important;
+  padding: 16px 32px !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 18px rgba(27, 158, 110, 0.3) !important;
+}
+.btn-primary:hover { background: #1a9668 !important; transform: translateY(-2px); }
+
+.btn-secondary {
+  border-radius: 14px !important;
+  padding: 14px 28px !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  color: #1b9e6e !important;
+  border-color: #1b9e6e !important;
+}
+
+.hero-stats { display: flex; gap: 28px; margin-top: 8px; }
+.stat { display: flex; flex-direction: column; }
+.stat-num { font-size: 22px; font-weight: 700; color: #0d3d28; font-family: 'Poppins', sans-serif; }
+.stat-label { font-size: 12px; color: #6aaa8b; font-weight: 500; margin-top: 2px; }
+.stat-divider { width: 1px; background: #c3e8d8; }
+
+.hero-right {
+  width: 280px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: fadeUp 0.7s 0.18s ease both;
+  opacity: 0;
+}
+
+.dog-card {
+  background: #fff;
+  border-radius: 20px;
+  border: 1.5px solid #d6f0e6;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(13, 61, 40, 0.07);
+}
+.dog-card-img {
+  width: 100%;
+  height: 180px;
+  background: linear-gradient(135deg, #d6f5ea, #b5e8d4);
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
-  padding: 3rem 2rem;
+  font-size: 80px;
 }
+.dog-card-body { padding: 16px 18px; }
+.dog-name { font-size: 18px; font-weight: 700; color: #0d3d28; font-family: 'Poppins', sans-serif; }
+.dog-meta { font-size: 13px; color: #6aaa8b; margin-top: 4px; display: flex; gap: 10px; align-items: center; }
+.dog-tag { background: #f0faf6; border: 1px solid #d6f0e6; color: #1b9e6e; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 99px; }
+.adopt-btn { width: 100%; margin-top: 14px; background: #f6c642; color: #7a5000; border: none; border-radius: 10px; padding: 10px; font-size: 14px; font-weight: 700; cursor: pointer; transition: background 0.15s, transform 0.15s; }
+.adopt-btn:hover { background: #e6b230; transform: translateY(-1px); }
 
-/* Círculos decorativos de fundo */
-.hero::before {
-  content: '';
-  position: absolute;
-  width: 420px;
-  height: 420px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.12);
-  top: -120px;
-  right: -80px;
-  pointer-events: none;
-}
+.mini-cards { display: flex; gap: 12px; }
+.mini-card { flex: 1; background: #fff; border-radius: 14px; border: 1.5px solid #d6f0e6; padding: 14px 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; color: #4a7a64; font-weight: 500; }
+.mini-icon { font-size: 28px; }
 
-.hero::after {
-  content: '';
-  position: absolute;
-  width: 220px;
-  height: 220px;
-  border-radius: 50%;
-  background: rgba(26, 35, 50, 0.07);
-  bottom: -60px;
-  left: 10%;
-  pointer-events: none;
-}
-
-/* ─── .hero-text ─── */
-.hero-text {
-  position: relative;
-  z-index: 2;
-  max-width: 600px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.25rem;
-  animation: fadeInUp 0.6s ease both;
-}
-
-/* ─── h1 dentro de .hero-text ─── */
-.hero-text h1 {
-  font-family: var(--font-display);
-  font-size: clamp(1.9rem, 5vw, 3.25rem);
-  font-weight: 900;
-  color: var(--color-text);
-  line-height: 1.15;
-  letter-spacing: -0.03em;
-}
-
-/* ─── p dentro de .hero-text ─── */
-.hero-text p {
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: rgba(26, 35, 50, 0.72);
-  line-height: 1.65;
-  max-width: 420px;
-}
-
-/* ─── button[mat-raised-button] dentro de .hero-text ─── */
-/* O override global já estiliza o mat-raised-button.mat-primary.
-   Aqui ajustamos tamanho maior para o CTA do hero. */
-.hero-text .mat-mdc-raised-button.mat-primary {
-  height: 52px !important;
-  font-size: 1rem !important;
-  padding: 0 2rem !important;
-  margin-top: 0.5rem;
-  animation: fadeInUp 0.7s ease 0.2s both;
-}
-
-/* ─── Responsividade ─── */
-@media (max-width: 768px) {
-  .hero {
-    min-height: 75vh;
-    padding: 2.5rem 1.25rem;
-  }
-
-  .hero-text h1 {
-    font-size: clamp(1.6rem, 6vw, 2.2rem);
-  }
-
-  .hero-text p {
-    font-size: 1rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .hero {
-    min-height: 70vh;
-    padding: 2rem 1rem;
-  }
-
-  .hero-text h1 {
-    font-size: 1.65rem;
-  }
-}
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(78, 203, 160, 0.4); } 50% { box-shadow: 0 0 0 6px rgba(78, 203, 160, 0); } }

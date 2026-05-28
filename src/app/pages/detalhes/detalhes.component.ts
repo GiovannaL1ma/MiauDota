@@ -9,62 +9,71 @@ import { PetService } from '../../services/pet.service';
 })
 
 export class DetalhesComponent implements OnInit {
-
   pet: any = {};
-
-  id!: number;
+  modalExcluirAberto = false;
+  toastVisivel = false;
+  toastMsg = '';
 
   constructor(
-
     private route: ActivatedRoute,
     private petService: PetService,
     private router: Router
-
   ) {}
 
   ngOnInit(): void {
+    const idParam = this.route.snapshot.paramMap.get('id');
+    if (!idParam) {
+      this.showToast('ID do pet não informado.');
+      return;
+    }
 
-    this.id = Number(
-      this.route.snapshot.paramMap.get('id')
+    const id = Number(idParam);
+
+    this.petService.buscarPet(id).subscribe(
+      (p) => {
+        this.pet = p;
+      },
+      (err) => {
+        this.showToast('Erro ao carregar o pet.');
+      }
     );
-
-    this.carregarPet();
-
   }
 
-  carregarPet() {
+  atualizar(): void {
+    if (!this.pet || !this.pet.id) {
+      this.showToast('Pet inválido.');
+      return;
+    }
 
-    this.petService.buscarPet(this.id)
-      .subscribe((data) => {
-
-        this.pet = data;
-
-      });
-
+    this.petService.updatePet(this.pet.id, this.pet).subscribe(
+      () => this.showToast('✅ Pet atualizado com sucesso!'),
+      () => this.showToast('Erro ao atualizar pet.')
+    );
   }
 
-  atualizar() {
+  excluir(): void {
+    if (!this.pet || !this.pet.id) return;
 
-    this.petService.updatePet(this.id, this.pet)
-      .subscribe(() => {
-
-        alert('Pet atualizado!');
-
-      });
-
+    this.petService.deletePet(this.pet.id).subscribe(
+      () => {
+        this.modalExcluirAberto = false;
+        this.showToast('🗑️ Pet excluído.');
+        setTimeout(() => this.router.navigate(['/pets']), 1500);
+      },
+      () => this.showToast('Erro ao excluir pet.')
+    );
   }
 
-  excluir() {
+  fecharModalFora(event: MouseEvent): void {
+    if ((event.target as HTMLElement).classList.contains('modal-overlay')) {
+      this.modalExcluirAberto = false;
+    }
+  }
 
-    this.petService.deletePet(this.id)
-      .subscribe(() => {
-
-        alert('Pet removido!');
-
-        this.router.navigate(['/pets']);
-
-      });
-
+  private showToast(msg: string, duration = 2800): void {
+    this.toastMsg = msg;
+    this.toastVisivel = true;
+    setTimeout(() => (this.toastVisivel = false), duration);
   }
 
 }

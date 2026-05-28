@@ -1,139 +1,178 @@
-/* ============================================================
-   CADASTRO COMPONENT — cadastro.component.css
-   HTML: .form-container > h1 | form > input | textarea | button
-   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 
-/* ─── .form-container ─── */
 .form-container {
-  min-height: calc(100vh - var(--navbar-height));
+  min-height: calc(100vh - 68px);
+  background: #f0faf6;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Baloo 2', sans-serif;
+}
+
+/* Shapes decorativos — mesmos da hero */
+.form-bg-shapes { position: absolute; inset: 0; pointer-events: none; }
+.shape1 { position: absolute; width: 300px; height: 300px; border-radius: 50%; background: #4ecba0; opacity: 0.10; top: -80px; left: -60px; }
+.shape2 { position: absolute; width: 200px; height: 200px; border-radius: 50%; background: #f6c642; opacity: 0.13; bottom: -40px; right: -40px; }
+
+/* ─── Card ─── */
+.form-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 520px;
+  background: #fff;
+  border-radius: 24px;
+  border: 1.5px solid #d6f0e6;
+  box-shadow: 0 8px 40px rgba(13, 61, 40, 0.09);
+  overflow: hidden;
+  animation: fadeUp 0.5s ease both;
+}
+
+/* ─── Header verde ─── */
+.card-header {
+  background: #1b9e6e;
+  padding: 28px 32px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.card-header-top { display: flex; align-items: center; gap: 14px; }
+.header-icon {
+  width: 48px; height: 48px; border-radius: 14px;
+  background: rgba(255, 255, 255, 0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; flex-shrink: 0;
+}
+.card-title {
+  font-family: 'poppins', sans-serif;
+  font-size: 26px; font-weight: 700; color: #fff;
+}
+.card-subtitle {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.75);
+  margin-left: 62px;
+}
+
+/* Barra de progresso */
+.steps { display: flex; gap: 6px; margin-top: 16px; }
+.step { height: 4px; flex: 1; border-radius: 99px; background: rgba(255,255,255,0.25); }
+.step.done { background: #f6c642; }
+
+/* ─── Body ─── */
+.card-body { padding: 28px 32px 32px; }
+.card-body form { display: flex; flex-direction: column; gap: 18px; }
+
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.field { display: flex; flex-direction: column; gap: 7px; }
+
+.field label {
+  font-size: 12px; font-weight: 600;
+  color: #4a7a64; letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  padding: 11px 14px;
+  font-size: 14px;
+  font-family: 'baloo 2', sans-serif;
+  color: #0d3d28;
+  background: #f7fcf9;
+  border: 1.5px solid #d6f0e6;
+  border-radius: 12px;
+  outline: none;
+  transition: border 0.15s, box-shadow 0.15s;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  border-color: #1b9e6e;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(27, 158, 110, 0.12);
+}
+
+.field input::placeholder,
+.field textarea::placeholder { color: #a8c8b8; }
+.field textarea { min-height: 90px; resize: none; line-height: 1.6; }
+.field select { appearance: none; cursor: pointer; }
+
+/* ─── Upload de foto ─── */
+.photo-upload {
+  border: 2px dashed #b5e8d4;
+  border-radius: 14px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  background: var(--color-bg-soft);
-  padding: 3rem 1.5rem;
+  gap: 6px;
+  cursor: pointer;
+  background: #f7fcf9;
+  transition: border 0.15s, background 0.15s;
 }
+.photo-upload:hover { border-color: #1b9e6e; background: #edfaf4; }
+.upload-icon { font-size: 32px; }
+.upload-text { font-size: 13px; font-weight: 600; color: #4a7a64; }
+.upload-sub { font-size: 11px; color: #a8c8b8; }
 
-/* Card interno que engloba tudo */
-.form-container::before {
-  content: '';
-  display: none; /* sem pseudo elemento extra */
+/* ─── Dica ─── */
+.tip {
+  display: flex; align-items: flex-start; gap: 10px;
+  background: #fffbea;
+  border: 1.5px solid #f6e199;
+  border-radius: 12px;
+  padding: 12px 14px;
 }
+.tip-icon { font-size: 18px; flex-shrink: 0; }
+.tip-text { font-size: 12px; color: #8a6d00; line-height: 1.5; }
+.tip-text strong { color: #6a5000; }
 
-/* ─── h1 ─── */
-.form-container h1 {
-  font-family: var(--font-display);
-  font-size: clamp(1.5rem, 4vw, 2rem);
-  font-weight: 900;
-  color: var(--color-text);
-  letter-spacing: -0.02em;
-  margin-bottom: 2rem;
-  text-align: center;
-}
-
-/* ─── form ─── */
-.form-container form {
-  width: 100%;
-  max-width: 480px;
-  background: var(--color-surface);
-  border-radius: var(--radius-xl);
-  border: 1.5px solid var(--color-border);
-  box-shadow: var(--shadow-lg);
-  padding: 2.5rem 2rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  animation: fadeInUp 0.45s ease both;
-}
-
-/* ─── inputs genéricos ─── */
-.form-container form input[type="text"],
-.form-container form input[type="email"],
-.form-container form input[type="password"],
-.form-container form input[type="number"],
-.form-container form input {
-  width: 100%;
-  height: 48px;
-  padding: 0 1rem;
-  font-size: 0.9375rem;
-  font-family: var(--font-body);
-  color: var(--color-text);
-  background: var(--color-bg-soft);
-  border: 2px solid var(--color-border);
-  border-radius: var(--radius-md);
-  outline: none;
-  transition: all var(--transition-fast);
-}
-
-.form-container form input::placeholder {
-  color: var(--color-text-light);
-  font-weight: 600;
-}
-
-.form-container form input:hover {
-  border-color: #C5D5E0;
-}
-
-.form-container form input:focus {
-  background: var(--color-bg);
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 4px rgba(255, 214, 0, 0.18);
-}
-
-/* ─── textarea ─── */
-.form-container form textarea {
-  width: 100%;
-  min-height: 110px;
-  padding: 0.875rem 1rem;
-  font-size: 0.9375rem;
-  font-family: var(--font-body);
-  color: var(--color-text);
-  background: var(--color-bg-soft);
-  border: 2px solid var(--color-border);
-  border-radius: var(--radius-md);
-  outline: none;
-  resize: vertical;
-  line-height: 1.6;
-  transition: all var(--transition-fast);
-}
-
-.form-container form textarea::placeholder {
-  color: var(--color-text-light);
-  font-weight: 600;
-}
-
-.form-container form textarea:hover {
-  border-color: #C5D5E0;
-}
-
-.form-container form textarea:focus {
-  background: var(--color-bg);
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 4px rgba(255, 214, 0, 0.18);
-}
-
-/* ─── button[mat-raised-button] ─── */
-/* Override global já cuida do visual, aqui só ajustamos o tamanho */
-.form-container form .mat-mdc-raised-button {
+/* ─── Botões ─── */
+.btn-submit {
   width: 100% !important;
   height: 52px !important;
-  font-size: 1rem !important;
-  margin-top: 0.5rem;
+  background: #1b9e6e !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 14px !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  font-family: 'Baloo 2', sans-serif !important;
+  box-shadow: 0 4px 16px rgba(27, 158, 110, 0.3) !important;
+  transition: background 0.15s, transform 0.15s !important;
+}
+.btn-submit:hover { background: #16875d !important; transform: translateY(-2px); }
+
+.btn-cancel {
+  width: 100% !important;
+  height: 44px !important;
+  background: transparent !important;
+  color: #6aaa8b !important;
+  border: 1.5px solid #d6f0e6 !important;
+  border-radius: 14px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+}
+.btn-cancel:hover { background: #f0faf6 !important; }
+
+/* ─── Animação ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
 /* ─── Responsividade ─── */
 @media (max-width: 600px) {
-  .form-container {
-    padding: 2rem 1rem;
-    justify-content: flex-start;
-  }
-
-  .form-container form {
-    padding: 1.75rem 1.25rem;
-  }
-
-  .form-container h1 {
-    font-size: 1.5rem;
-    margin-bottom: 1.5rem;
-  }
+  .form-container { padding: 24px 16px; align-items: flex-start; }
+  .card-header { padding: 22px 20px 18px; }
+  .card-body { padding: 22px 20px 24px; }
+  .field-row { grid-template-columns: 1fr; }
+  .card-subtitle { margin-left: 0; margin-top: 4px; }
 }

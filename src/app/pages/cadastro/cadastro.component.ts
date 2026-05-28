@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { PetService } from '../../services/pet.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-cadastro',
@@ -20,7 +21,8 @@ export class CadastroComponent {
 
   constructor(
     private petService: PetService,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
+    private router: Router
   ) {}
 
   salvar() {
@@ -28,14 +30,17 @@ export class CadastroComponent {
     this.petService.salvarPet(this.pet)
       .subscribe({
         next: (res: any) => {
+      const snack = this.snackBar.open(
+        res.mensagem,
+        'Ver pet',
+        {
+          duration: 3000
+        }
+      );
 
-          this.snackBar.open(
-            res.mensagem,
-            'Fechar',
-            {
-              duration: 3000
-            }
-          );
+      snack.onAction().subscribe(() => {
+        this.router.navigate(['/pets']);
+      });
 
         },
 

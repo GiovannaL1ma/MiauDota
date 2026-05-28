@@ -35,8 +35,7 @@ export class PetService {
       .set('idade', pet.idade)
       .set('raca', pet.raca)
       .set('tipo', pet.tipo)
-      .set('descricao', pet.descricao)
-      .set('imagem', pet.imagem);
+      .set('descricao', pet.descricao);
 
     return this.http.get(
 
@@ -74,8 +73,7 @@ export class PetService {
       .set('idade', pet.idade)
       .set('raca', pet.raca)
       .set('tipo', pet.tipo)
-      .set('descricao', pet.descricao)
-      .set('imagem', pet.imagem);
+      .set('descricao', pet.descricao);
 
     return this.http.get(
 

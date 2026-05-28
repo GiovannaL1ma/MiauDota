@@ -1,0 +1,29 @@
+.pets-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 320px);
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+app-pet-card {
+    display: block;
+    width: 100%;
+}
+
+.pets-header{
+    margin-bottom: 40px;
+}
+.pets-title{
+    font-family: 'baloo 2', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    text-align: left;
+    color: #f6c642;
+}
+
+.pets-sub{
+    font-family: 'poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #6aaa8b;
+}

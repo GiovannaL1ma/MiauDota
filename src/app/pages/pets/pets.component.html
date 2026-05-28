@@ -1,11 +1,14 @@
-<div *ngIf="loading">
-  <p>Carregando...</p>
-</div>
+<div class="pets-page">
+  <div class="pets-header">
+    <h1 class="pets-title">Pets para <span>adoção</span> 🐾</h1>
+    <p class="pets-sub">{{ pets.length }} pet esperando por um lar</p>
+  </div>
 
-<div class="cards-container">
+  <div *ngIf="loading" class="loading">
+    <p>Carregando pets... 🐾</p>
+  </div>
 
-  <app-pet-card
-      *ngFor="let pet of pets"
-  [pet]="pet">
-</app-pet-card>
+  <div class="pets-grid">
+    <app-pet-card *ngFor="let pet of pets" [pet]="pet"></app-pet-card>
+  </div>
 </div>

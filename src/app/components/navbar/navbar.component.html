@@ -1,23 +1,24 @@
 <mat-toolbar class="navbar">
 
-  <div class="logo">
-    🐾 MiauDota
-  </div>
+  <a class="logo" routerLink="">
+    <div class="logo-icon">🐾</div>
+    <span class="logo-text">Miau<span>Dota</span></span>
+  </a>
 
   <div class="nav-links">
-
-    <a routerLink="">
-      Home
+    <a routerLink="" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+      🏠 Home
     </a>
-
-    <a routerLink="/pets">
-      Pets
+    <a routerLink="/pets" routerLinkActive="active">
+      🐶 Pets
     </a>
-
-    <a routerLink="/cadastro">
-      Cadastro
+    <a routerLink="/cadastro" routerLinkActive="active">
+      📋 Cadastro
     </a>
-
   </div>
+
+  <a class="nav-cta" routerLink="/pets">
+    Quero adotar ✨
+  </a>
 
 </mat-toolbar>

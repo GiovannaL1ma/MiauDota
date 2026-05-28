@@ -1,4 +1,4 @@
-<div class="form-container">
+<!-- <div class="form-container">
 
   <h1>Cadastrar Pet 🐶</h1>
 
@@ -37,12 +37,87 @@
 
     <button
       mat-raised-button
-      color="primary">
-
+      color="primary" [routerLink]="['./pages/pets/pets.component']">
       Salvar Pet
-
     </button>
 
   </form>
 
+</div> -->
+
+<div class="form-container">
+
+  <div class="form-bg-shapes">
+    <div class="shape1"></div>
+    <div class="shape2"></div>
+  </div>
+
+  <div class="form-card">
+
+    <div class="card-header">
+      <div class="card-header-top">
+        <div class="header-icon">🐶</div>
+        <h1 class="card-title">Cadastrar Pet</h1>
+      </div>
+      <p class="card-subtitle">Preencha as informações para colocar um pet para adoção</p>
+      <div class="steps">
+        <div class="step done"></div>
+        <div class="step done"></div>
+        <div class="step"></div>
+      </div>
+    </div>
+
+    <div class="card-body">
+      <form (ngSubmit)="salvar()" #petForm="ngForm">
+
+        <div class="field-row">
+          <div class="field">
+            <label for="nome">Nome do pet</label>
+            <input id="nome" type="text" name="nome"
+              [(ngModel)]="pet.nome" placeholder="Ex: Bolinha" required>
+          </div>
+          <div class="field">
+            <label for="idade">Idade</label>
+            <input id="idade" type="text" name="idade"
+              [(ngModel)]="pet.idade" placeholder="Ex: 2 anos">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="raca">Raça</label>
+            <input id="raca" type="text" name="raca"
+              [(ngModel)]="pet.raca" placeholder="Ex: Vira-lata">
+          </div>
+          <div class="field">
+            <label for="tipo">Tipo</label>
+            <select id="tipo" name="tipo" [(ngModel)]="pet.tipo">
+              <option value="" disabled>Selecionar...</option>
+              <option value="cachorro">Cachorro</option>
+              <option value="gato">Gato</option>
+              <option value="outro">Outro</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="descricao">Descrição</label>
+          <textarea id="descricao" name="descricao"
+            [(ngModel)]="pet.descricao"
+            placeholder="Conte um pouco sobre a personalidade e história do pet...">
+          </textarea>
+        </div>
+        
+        <button mat-raised-button class="btn-submit" type="submit">
+          🐾 Salvar Pet
+        </button>
+
+        <button mat-stroked-button class="btn-cancel" type="button" routerLink="/pets">
+          Cancelar
+        </button>
+
+      </form>
+    </div>
+
+  </div>
 </div>
